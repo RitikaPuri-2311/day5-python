@@ -1,0 +1,192 @@
+# TYPING MODULE IN PYTHON
+
+# 1. BASIC TYPE HINTING
+
+# Type hints improve readability and debugging
+# Python is dynamic, but types help static analysis
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+print(add(2, 3))
+
+
+# 2. LIST, DICT, TUPLE
+
+from typing import List, Dict, Tuple
+
+nums: List[int] = [1, 2, 3]
+
+data: Dict[str, int] = {
+    "a": 1,
+    "b": 2
+}
+
+point: Tuple[int, int] = (10, 20)
+
+
+# 3. OPTIONAL (value OR None)
+
+from typing import Optional
+
+def greet(name: Optional[str]) -> str:
+
+    if name is None:
+        return "Hello Guest"
+
+    return f"Hello {name}"
+
+
+print(greet(None))
+print(greet("Ritika"))
+
+
+# 4. UNION (multiple possible types)
+
+from typing import Union
+
+def process(value: Union[int, str]) -> str:
+
+    return f"Processed {value}"
+
+
+print(process(10))
+print(process("hello"))
+
+
+# 5. MODERN UNION (Python 3.10+)
+
+def process_new(value: int | str) -> str:
+
+    return f"Processed {value}"
+
+
+print(process_new(99))
+print(process_new("world"))
+
+
+# 6. ANY TYPE (no restriction)
+
+from typing import Any
+
+def debug(value: Any):
+
+    print("Value:", value)
+
+
+debug(10)
+debug("hello")
+debug([1, 2, 3])
+
+
+
+# 7. CALLABLE (functions as arguments)
+
+
+from typing import Callable
+
+def apply(func: Callable[[int], int], value: int) -> int:
+
+    return func(value)
+
+
+def square(x: int) -> int:
+    return x * x
+
+
+print(apply(square, 5))
+
+
+
+# 8. TYPE ALIASES (clean code)
+
+
+from typing import Dict, List
+
+UserID = int
+UserMap = Dict[str, List[int]]
+
+def get_users() -> UserMap:
+
+    return {
+        "group1": [1, 2, 3],
+        "group2": [4, 5]
+    }
+
+
+print(get_users())
+
+
+# 9. TYPEVAR (GENERIC FUNCTIONS)
+
+
+from typing import TypeVar
+
+T = TypeVar("T")
+
+def first_item(items: list[T]) -> T:
+
+    return items[0]
+
+
+print(first_item([10, 20, 30]))
+print(first_item(["a", "b", "c"]))
+
+
+# 10. GENERIC CLASS
+
+
+from typing import Generic
+
+T = TypeVar("T")
+
+class Box(Generic[T]):
+
+    def __init__(self, value: T):
+        self.value = value
+
+    def get(self) -> T:
+        return self.value
+
+
+int_box = Box[int](100)
+str_box = Box[str]("hello")
+
+print(int_box.get())
+print(str_box.get())
+
+
+# 11. type[Class] (class itself)
+
+
+class User:
+    def __init__(self, name: str):
+        self.name = name
+
+
+def create_user(cls: type[User], name: str) -> User:
+
+    return cls(name)
+
+
+u = create_user(User, "Ritika")
+
+print(u.name)
+
+
+# 12. PRACTICAL REAL-WORLD EXAMPLE
+
+
+def fetch_data(api_call: Callable[[], dict]) -> dict:
+
+    # simulate API call
+    return api_call()
+
+
+def mock_api():
+
+    return {"status": "success"}
+
+
+print(fetch_data(mock_api))
